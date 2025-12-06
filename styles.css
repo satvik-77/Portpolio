@@ -1,0 +1,225 @@
+:root {
+  --primary: #22223b;
+  --accent: #4a4e69;
+  --bg: #f2e9e4;
+  --white: #fff;
+  --rounded: 12px;
+  --shadow: 0 4px 24px rgba(34,34,59,0.07);
+  --transition: 0.25s cubic-bezier(.4,0,.2,1);
+  --font: 'Inter', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  text-align: center;
+  padding: 2.5rem 1rem 1.2rem 1rem;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tagline {
+  margin-top: 0.65rem;
+  font-size: 1.15rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+section {
+  width: 100%;
+  padding: 2rem 1rem;
+  margin-bottom: 2rem;
+  background: var(--white);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.profile-photo {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 12px rgba(74,78,105,0.09);
+  border: 3px solid var(--accent);
+}
+
+.bio {
+  max-width: 350px;
+}
+
+.bio h2 {
+  margin-top: 0;
+  margin-bottom: 0.7rem;
+}
+
+.projects .project-cards {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.card {
+  background: var(--bg);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.2rem;
+  min-width: 220px;
+  max-width: 260px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: box-shadow var(--transition);
+}
+.card:hover {
+  box-shadow: 0 8px 32px rgba(74,78,105,0.17);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  color: var(--accent);
+}
+
+.card p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.btn {
+  background: var(--accent);
+  color: var(--white);
+  padding: 0.6em 1.3em;
+  border: none;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-family: var(--font);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(74,78,105,0.09);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn:hover, .btn:focus {
+  background: var(--primary);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(74,78,105,0.19);
+}
+
+.contact-info {
+  display: flex;
+  gap: 1.1rem;
+  margin-top: 0.7rem;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  display: inline-block;
+  background-size: 60%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--bg);
+  border-radius: 50%;
+  transition: background-color var(--transition), transform var(--transition);
+  box-shadow: 0 1px 8px rgba(74,78,105,0.09);
+}
+.icon:hover {
+  background-color: var(--accent);
+  transform: scale(1.13);
+}
+.icon.email {
+  background-image: url('data:image/svg+xml;utf8,<svg width="24" height="24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>');
+}
+.icon.github {
+  background-image: url('data:image/svg+xml;utf8,<svg width="24" height="24" fill="black" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.019c0 4.42 2.873 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.238-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.153-1.109-1.46-1.109-1.46-.907-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.528 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.34-2.22-.252-4.555-1.112-4.555-4.948 0-1.092.39-1.987 1.029-2.686-.103-.253-.446-1.27.098-2.646 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.338 1.908-1.294 2.747-1.025 2.747-1.025.546 1.376.202 2.393.099 2.646.64.699 1.028 1.594 1.028 2.686 0 3.846-2.337 4.693-4.566 4.941.357.308.678.917.678 1.85 0 1.334-.012 2.409-.012 2.739 0 .268.18.578.687.48C19.13 20.18 22 16.44 22 12.02 22 6.484 17.523 2 12 2z"/></svg>');
+}
+.icon.linkedin {
+  background-image: url('data:image/svg+xml;utf8,<svg width="24" height="24" fill="black" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.327-.027-3.037-1.851-3.037-1.853 0-2.135 1.445-2.135 2.94v5.666h-3.554V9h3.413v1.561h.049c.476-.9 1.637-1.849 3.37-1.849 3.602 0 4.267 2.37 4.267 5.455v6.285zM5.337 7.433a2.062 2.062 0 110-4.125 2.062 2.062 0 010 4.125zm1.777 13.019H3.561V9h3.553v11.452z"/></svg>');
+}
+.icon.twitter {
+  background-image: url('data:image/svg+xml;utf8,<svg width="24" height="24" fill="black" viewBox="0 0 24 24"><path d="M22.46 6c-.77.34-1.6.58-2.46.69a4.301 4.301 0 001.88-2.37c-.83.51-1.75.88-2.72 1.08a4.28 4.28 0 00-7.29 3.9A12.14 12.14 0 013 5.16a4.28 4.28 0 001.32 5.71c-.69-.02-1.34-.21-1.91-.52v.05a4.28 4.28 0 003.43 4.2c-.43.12-.88.18-1.35.07a4.28 4.28 0 004 2.98A8.6 8.6 0 012 19.54a12.08 12.08 0 006.56 1.92c7.88 0 12.2-6.54 12.2-12.2 0-.19-.01-.37-.02-.56A8.74 8.74 0 0024 4.59a8.6 8.6 0 01-2.54.7z"/></svg>');
+}
+
+footer {
+  background: var(--accent);
+  color: var(--white);
+  text-align: center;
+  font-size: 1rem;
+  padding: 1rem 0;
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 -2px 8px rgba(74,78,105,0.11);
+  z-index: 10;
+}
+
+@media (max-width: 700px) {
+  main {
+    max-width: 100vw;
+    padding: 0;
+  }
+  .about {
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: center;
+    text-align: center;
+  }
+  .bio {
+    max-width: 100%;
+  }
+  .projects .project-cards {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+  section {
+    padding: 1.3rem 0.5rem;
+  }
+  footer {
+    font-size: 0.95rem;
+    padding: 0.8rem 0;
+  }
+}
